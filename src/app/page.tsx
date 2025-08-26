@@ -19,7 +19,7 @@ export default function Home() {
       page: currentPage,
       limit: 20,
     });
-  }, [debouncedSearchTerm, currentPage, fetchAdvocates]);
+  }, [debouncedSearchTerm, currentPage, fetchAdvocates]); // fetchAdvocates is now memoized with useCallback
 
   const onChange = (e: ChangeEvent<HTMLInputElement>) => {
     setSearchTerm(e.target.value);

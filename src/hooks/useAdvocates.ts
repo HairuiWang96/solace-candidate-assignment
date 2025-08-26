@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { Advocate, AdvocateResponse, SearchParams } from "../types/advocate";
 
 export function useAdvocates() {
@@ -12,7 +12,7 @@ export function useAdvocates() {
     totalPages: 0,
   });
 
-  const fetchAdvocates = async (params: SearchParams = {}) => {
+  const fetchAdvocates = useCallback(async (params: SearchParams = {}) => {
     try {
       setLoading(true);
       setError(null);
@@ -42,7 +42,7 @@ export function useAdvocates() {
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
 
   useEffect(() => {
     fetchAdvocates();
